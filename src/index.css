@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@tailwind utilities;
+
+/* =========================
+   Base Styles
+========================= */
+@layer base {
+  html {
+    font-family: var(--font-display, Inter, system-ui, sans-serif);
+  }
+
+  body {
+    @apply bg-[#0A1220] text-white overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight;
+  }
+
+  p {
+    @apply text-gray-400 leading-relaxed;
+  }
+}
+
+/* =========================
+   Reusable Components
+========================= */
+@layer components {
+
+  /* Input Field */
+  .input-box {
+    @apply w-full flex items-center gap-3 text-sm text-black
+    bg-slate-100 rounded-lg px-4 py-3
+    border border-slate-200 outline-none
+    focus:ring-2 focus:ring-violet-400;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply w-full text-sm font-medium text-black
+    bg-cyan-400 shadow-lg shadow-cyan-400/30
+    p-[10px] rounded-md my-1
+    hover:bg-cyan-300 transition-all duration-300;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply text-sm font-medium text-cyan-400
+    border border-cyan-400 rounded-md
+    px-5 py-2
+    hover:bg-cyan-400 hover:text-black
+    transition-all duration-300;
+  }
+
+  /* Card Container */
+  .card {
+    @apply bg-[#0E1B2E] border border-gray-800
+    rounded-2xl p-6 shadow-xl;
+  }
+
+  /* Badge / Status Pill */
+  .badge {
+    @apply inline-block text-xs px-4 py-1
+    border border-cyan-400 text-cyan-400
+    rounded-full tracking-wide;
+  }
+}
+
+/* =========================
+   Utility Extensions
+========================= */
+@layer utilities {
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-500;
+  }
+
+  .glass {
+    background: rgba(14, 27, 46, 0.7);
+    backdrop-filter: blur(10px);
+  }
+}
+@layer utilities {
+  .neon-hover {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .neon-hover::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #78dde1, #e59fee);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    filter: blur(12px);
+  }
+
+  .neon-hover:hover::before {
+    opacity: 1;
+  }
+}
+
+
+
